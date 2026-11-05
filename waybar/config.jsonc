@@ -7,7 +7,7 @@
     "modules-left": ["sway/workspaces", "sway/language"],
     "modules-center": [
         "custom/firefox",
-        "custom/discord",
+        "custom/files",
         "custom/spotify",
         "custom/thunderbird",
     ],
@@ -34,9 +34,9 @@
         "on-click": "firefox",
         "tooltip": false
     },
-    "custom/discord": {
-        "format": "",
-        "on-click": "discord",
+    "custom/files": {
+        "format": "",
+        "on-click": "dolphin",
         "tooltip": false
     },
     "custom/spotify": {
@@ -50,17 +50,17 @@
         "tooltip": false
     },
 
-    "cpu": {
-        "interval": 2,
-        "format": "CPU {usage}%",
-        "on-click": "gnome-system-monitor"
-    },
-
-    "memory": {
-        "interval": 5,
-        "format": "RAM {used}",
-        "on-click": "gnome-system-monitor"
-    },
+    // "cpu": {
+    //     "interval": 2,
+    //     "format": "CPU {usage}%",
+    //     "on-click": "gnome-system-monitor"
+    // },
+    //
+    // "memory": {
+    //     "interval": 5,
+    //     "format": "RAM {used}",
+    //     "on-click": "gnome-system-monitor"
+    // },
 
     "network": {
         "format-wifi": "{icon} {essid}",
@@ -100,7 +100,8 @@
         "format": "{icon} {capacity}%",
         "format-charging": "󰂄 {capacity}%",
         "format-plugged": "󰚥 {capacity}%",
-        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "on-click": "wifi-manager --toggle"
     },
 
     "clock": {

@@ -306,6 +306,9 @@ bindsym $mod+r mode "resize"
 #     }
 # }
 
+# floating window za bitwarden
+for_window [app_id="firefox" title="^Extension:.*Bitwarden.*"] floating enable
+
 include ./config.d/*
 exec_always waybar
 exec_always autotiling
