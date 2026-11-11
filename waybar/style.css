@@ -15,7 +15,8 @@
 }
 
 window#waybar {
-    background: rgba(22, 22, 29, 0.9);
+    background: transparent;
+    /* <-- prozorno ozadje */
     color: #dcd7ba;
 }
 
