@@ -6,12 +6,9 @@
 
     "modules-left": ["sway/workspaces", "sway/language"],
     "modules-center": [
-        "custom/firefox",
-        "custom/files",
-        "custom/spotify",
-        "custom/thunderbird",
+      "clock",
     ],
-    "modules-right": ["bluetooth", "network", "pulseaudio", "battery", "clock"],
+    "modules-right": ["bluetooth", "network", "pulseaudio", "battery"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -36,12 +33,12 @@
     },
     "custom/files": {
         "format": "",
-        "on-click": "dolphin",
+        "on-click": "thunar",
         "tooltip": false
     },
     "custom/spotify": {
         "format": "",
-        "on-click": "spotify",
+        "on-click": "flatpak run com.spotify.Client",
         "tooltip": false
     },
     "custom/thunderbird": {
@@ -50,17 +47,17 @@
         "tooltip": false
     },
 
-    // "cpu": {
-    //     "interval": 2,
-    //     "format": "CPU {usage}%",
-    //     "on-click": "gnome-system-monitor"
-    // },
-    //
-    // "memory": {
-    //     "interval": 5,
-    //     "format": "RAM {used}",
-    //     "on-click": "gnome-system-monitor"
-    // },
+    "cpu": {
+        "interval": 5,
+        "format": "{usage}%",
+        "on-click": "gnome-system-monitor"
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": "{used}GB",
+        "on-click": "gnome-system-monitor"
+    },
 
     "network": {
         "format-wifi": "{icon} {essid}",
@@ -69,7 +66,7 @@
         "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         "tooltip-format": "{ifname} via {gwaddr}",
         "tooltip-format-wifi": "{essid} ({signalStrength}%) 󰤨",
-        "on-click": "wifi-manager --toggle"
+        "on-click": "nm-connection-editor"
     },
 
     "bluetooth": {
@@ -79,7 +76,7 @@
         "format-no-controller": "󰂲",
         "tooltip-format": "{controller_alias}",
         "tooltip-format-connected": "{controller_alias}\t{device_enumerate}",
-        "on-click": "wifi-manager --toggle"
+        "on-click": "blueman-manager"
     },
 
     "pulseaudio": {
@@ -88,7 +85,7 @@
         "format-icons": {
             "default": ["󰕿", "󰖀", "󰕾"]
         },
-        "on-click": "wifi-manager --toggle",
+        "on-click": "pavucontrol",
     },
 
     "battery": {
@@ -101,14 +98,13 @@
         "format-charging": "󰂄 {capacity}%",
         "format-plugged": "󰚥 {capacity}%",
         "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-        "on-click": "wifi-manager --toggle"
     },
 
+    // 󰃰 
     "clock": {
         "interval": 60,
-        "format": "󰃰 {:%H:%M}",
+        "format": "{:%H:%M}",
         "tooltip-format": "{:%A, %d. %B %Y}",
-        "on-click": "pkill -x waycal || waycal"
     }
 }
 

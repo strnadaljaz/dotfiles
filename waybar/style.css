@@ -1,5 +1,5 @@
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-family: "Cantarell", "Symbols Nerd Font", sans-serif;
     font-size: 15px;
     border: none;
     border-radius: 0;
@@ -15,19 +15,21 @@
 }
 
 window#waybar {
-    background: transparent;
-    /* <-- prozorno ozadje */
+    background: rgba(26, 26, 26, 0.9);
+    /* <-- 90% opaque dark background */
     color: #dcd7ba;
 }
 
 #workspaces button {
     padding: 0 8px;
     background: transparent;
-    color: #727169;
+    color: #4a4a4a;
+    /* Muted grey for inactive */
 }
 
 #workspaces button.focused {
-    color: #7e9cd8;
+    color: #a8a8a8;
+    /* Metallic silver for focused */
 }
 
 #workspaces button:hover {
@@ -49,9 +51,11 @@ window#waybar {
 }
 
 #battery.critical {
-    color: #e82424;
+    color: #c48a84;
+    /* Muted dusty rose instead of harsh red */
 }
 
 #battery.charging {
-    color: #7e9cd8;
+    color: #a8a8a8;
+    /* Metallic silver */
 }

@@ -14,7 +14,7 @@ config.animation_fps = 100
 -- Font & Appearance
 config.font = wezterm.font("JetBrains Mono Medium") -- use JetBrains Mono
 config.font_size = 17
-config.window_background_opacity = 0.85
+config.window_background_opacity = 1
 
 -- Window Decorations
 config.window_decorations = "TITLE | RESIZE"

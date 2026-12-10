@@ -28,45 +28,45 @@ bindsym $mod+m exec wofi --show drun
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 
-# za zaklep ob spanju
-exec swayidle -w before-sleep 'swaylock -f'
+# sleep ob kliku na power button
+bindsym --locked XF86PowerOff exec systemctl suspend
 
 # cursor
 seat seat0 xcursor_theme Bibata-Modern-Classic 24
-input "type:pointer" {
-        accel_profile flat
-    }
 
 # jeziki tipkovnice
 input "type:keyboard" {
-    xkb_layout "si,us"
+    xkb_layout "us,si"
     xkb_options ""
 }
 bindsym Mod4+space exec "swaymsg input type:keyboard xkb_switch_layout next && pkill -RTMIN+1 waybar"
 
 # Monitor konfiguracija
-output DP-1 mode 1920x1080@75Hz
+output DP-1 mode 1920x1080@120Hz
 output DP-1 pos 0 0
 output eDP-1 pos 0 1080
-bindswitch lid:on output eDP-1 disable
-bindswitch lid:off output eDP-1 enable
+#bindswitch lid:on output eDP-1 disable
+#bindswitch lid:off output eDP-1 enable
+bindswitch --locked lid:on exec ~/.config/sway/lid-handler.sh
+bindswitch --locked lid:off output eDP-1 enable
 
 # brez title bara
 default_border pixel 2
 default_floating_border pixel 2
 
 # luknje in obrobe za okna
-gaps inner 5
-gaps outer 5
+gaps inner 2
+gaps outer 2
 default_border pixel 2
 default_floating_border pixel 2
 hide_edge_borders none
 corner_radius 0
 
-set $border_focused   #7e9cd8
-set $border_unfocused #1e1e1e
-set $bg_color         #1e1e1e
-set $text_color       #ffffff
+# --- NEUTRAL THEME COLORS ---
+set $border_focused   #a8a8a8
+set $border_unfocused #1a1a1a
+set $bg_color         #1a1a1a
+set $text_color       #dcd7ba
 
 # sence oken
 shadows enable
@@ -79,7 +79,7 @@ client.focused          $border_focused   $bg_color $text_color $border_focused 
 # unfocused okno - obroba je enaka ozadju, zato je ni videti
 client.focused_inactive $border_unfocused $bg_color $text_color $border_unfocused $border_unfocused
 client.unfocused        $border_unfocused $bg_color $text_color $border_unfocused $border_unfocused
-client.urgent           #ff5555           $bg_color $text_color #ff5555          #ff5555
+client.urgent           #c48a84           $bg_color $text_color #c48a84          #c48a84
 
 ### Variables
 #
@@ -98,7 +98,7 @@ set $menu wmenu-run
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/aljaz/Pictures/wallpaper/063.jpg fill
+output * bg /home/aljaz/Pictures/wallpaper3.png fill
 #
 # Example configuration:
 #
@@ -129,6 +129,16 @@ output * bg /home/aljaz/Pictures/wallpaper/063.jpg fill
       natural_scroll enabled
       middle_emulation enabled
   }
+
+
+# input "1133:49298:Logitech_G102_LIGHTSYNC_Gaming_Mouse" {
+#     pointer_accel 0          # Adjust between -1.0 (slowest) and 1.0 (fastest)
+#     accel_profile "flat"        # Use "flat" for raw 1:1 input or "adaptive" for standard acceleration
+# }
+input 9610:73:BY_Tech_Gaming_Keyboard_Mouse {
+    pointer_accel -1
+    accel_profile flat
+}
 #
 #   input type:keyboard {
 #       xkb_layout "eu"
@@ -311,7 +321,7 @@ for_window [app_id="firefox" title="^Extension:.*Bitwarden.*"] floating enable
 
 include ./config.d/*
 exec_always waybar
-exec_always autotiling
+exec_always ~/.local/bin/autotiling
 exec_always wifi-manager
 exec_always blueman-applet
 exec wlsunset -t 4499 -T 4500
